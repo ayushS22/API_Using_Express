@@ -1,0 +1,127 @@
+We are going to design REST APIs
+
+GET /users - HTML Document Render
+
+GET api/users - List all users (agar tum /user ke upper GET request karoge toh ye saray users ki list dedega)--->ye /users -user ko as a JSON return karti hay
+
+GET api/users/1  - means Get the user with ID 1----Jis user ki ID 1 ho uska data dedo(GET kar rahay hay)
+GET api/users/2  - means Get the user with ID 2----Jis user ki ID 2 ho uska data dedo(GET kar rahay hay)
+
+POST api/users - Create new users
+
+PATCH api/users/1 - Edit the user with ID 1
+DELETE api/users/1 - Delete the users with ID 1
+Explaination:
+Dynamic Path Parameters
+GET /api/users/:id---------------:id here from colon this id is now a dynamic or we can say variable ---> here id can be anything
+or yaha par :id ya kuch bhi name de sakte ho like :userID etc.
+
+
+
+NOTE: ./----->current directory
+
+app.get('/api/users', ...) → listens for GET requests at /api/users.
+
+res.json(users) → automatically converts users (array/object) into JSON
+
+
+
+NOTES:
+
+// update only provided fields
+  Object.assign(user, body);
+  //Explaination
+//   It’s a built-in JavaScript method that copies properties from one object into another.
+
+// Object.assign(target, source);
+// target → the object you want to update.
+// source → the object whose properties you want to copy.
+
+// Object.assign(user, body);
+// user → the old user object found in the users array.
+// body → the new data sent by client in request body.
+
+// This line means:
+// Take all the properties from body and copy them into user.
+
+
+//   target object → the object that will be updated (the one that receives new properties).
+// source object(s) → the object(s) whose properties will be copied into the target.
+
+
+
+Client (Postman / Browser)
+        |
+        v
+   Sends Raw JSON String
+        |
+        v
+Express Server
+   (Raw body = text)
+        |
+        v
+ Middleware (express.json / urlencoded)
+        |
+        v
+ Parsed into JavaScript Object
+        |
+        v
+ req.body = { name: "Ayush", age: 22 }
+
+
+
+
+Workflow of req.body
+
+1. Client sends request (Raw Data)
+
+Example: from Postman or frontend using fetch:
+
+{
+  "name": "Ayush",
+  "age": 22
+}
+
+
+At this stage, this is just text going over the internet.
+
+2. Express receives the request
+
+When it reaches your Express server, the body is still just raw text (a string).
+
+Express does not automatically understand JSON or form-data.
+
+3. Middleware parses it
+
+You tell Express how to handle the body using middleware:
+
+app.use(express.json());        // for JSON data
+app.use(express.urlencoded());  // for form data
+
+
+This middleware takes the raw text, runs a parser, and converts it into a JavaScript object.
+
+4. Attach parsed object to req.body
+
+After parsing:
+
+req.body = { name: "Ayush", age: 22 }
+
+
+Now your route handler can use it like a normal object.
+
+
+
+
+NOTES:
+In Express.js, every time someone makes a request (like GET, POST, PATCH, DELETE), Express gives you a request object (req).
+
+This object has a lot of useful info about the request:
+
+1. req.params → URL parameters
+
+2. req.query → query strings
+
+3. req.headers → metadata about the request
+
+4. req.body → the main data sent by the client
